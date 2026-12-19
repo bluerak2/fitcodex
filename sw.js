@@ -1,150 +1,28 @@
-// build 2026-12-19 · FITCODEX 1.0.3 (구 SETARC v5.67) — 내 식단 한 줄 식단(오전·운동 후·점심 고정 + 간식·저녁 자동) · 2×2 위젯 여백·수직 중앙 정렬 · dark charcoal + blue default · red art · evidence · posture
-const CACHE_NAME = 'fitcodex-v1.0.3';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
+// 락핏(RAKFIT) 1.0.4 이전 주소 정리용 서비스워커
+// 예전 캐시(setarc-* · fitcodex-*)만 지우고 스스로 등록 해제한다. 락핏 캐시(rakfit-*)는 건드리지 않는다.
+self.addEventListener('install', function () { self.skipWaiting(); });
 
-self.addEventListener('install', e => {
-  e.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(c => Promise.all(ASSETS.map(url =>
-        fetch(url, { cache: 'no-store' })
-          .then(res => res.ok ? c.put(url, res.clone()) : null)
-          .catch(() => null)
-      )))
-      .then(() => self.skipWaiting())
-  );
-});
-
-self.addEventListener('activate', e => {
+self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
+      .then(function (ks) {
+        return Promise.all(ks.filter(function (k) { return /^(setarc|fitcodex)/i.test(k); })
+          .map(function (k) { return caches.delete(k); }));
+      })
+      .then(function () { return self.registration.unregister(); })
+      .then(function () { return self.clients.claim(); })
   );
 });
 
-self.addEventListener('fetch', e => {
+self.addEventListener('message', function (e) {
+  if (e.data && e.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET') return;
-  const reqUrl = new URL(e.request.url);
-  if (reqUrl.origin !== self.location.origin) return;
-  const isDoc = e.request.mode === 'navigate' || e.request.destination === 'document' || reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('/index.html');
-  if (isDoc) {
-    e.respondWith(
-      fetch(new Request(e.request.url, { cache: 'no-store' }))
-        .then(r => {
-          if (r && r.ok) {
-            const cl = r.clone();
-            caches.open(CACHE_NAME).then(c => c.put('./index.html', cl));
-          }
-          return r;
-        })
-        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
-    );
-    return;
-  }
   e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request).then(r => {
-      if (r && r.ok) {
-        const cl = r.clone();
-        caches.open(CACHE_NAME).then(c => c.put(e.request, cl));
-      }
-      return r;
-    }))
-  );
-});
-
-let swRestTimer = null;
-let swPre10Timer = null;
-
-function hasVisibleClient() {
-  return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list =>
-    list.some(c => c.visibilityState === 'visible')
-  ).catch(() => false);
-}
-
-function clearSwRestTimers() {
-  if (swRestTimer) { clearTimeout(swRestTimer); swRestTimer = null; }
-  if (swPre10Timer) { clearTimeout(swPre10Timer); swPre10Timer = null; }
-}
-
-self.addEventListener('message', e => {
-  const data = e.data || {};
-  if (data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-    return;
-  }
-  if (data.type === 'SCHEDULE_REST') {
-    clearSwRestTimers();
-    const alertMode = data.alertMode || 'both';
-    if (alertMode === 'mute') return;
-    const silentFlag = alertMode !== 'both';
-    const endTime = Number(data.endTime) || 0;
-    const delay = Math.max(0, endTime - Date.now());
-
-    if (data.preWarn10 && delay > 11000) {
-      const delay10 = Math.max(0, endTime - 10000 - Date.now());
-      swPre10Timer = setTimeout(() => {
-        hasVisibleClient().then(vis => {
-          if (vis) return;
-          return self.registration.showNotification('FITCODEX · 휴식 10초 전', {
-            body: data.preBody || '10초 뒤 휴식이 종료됩니다. 다음 세트를 준비하세요!',
-            icon: './icon-192-v14.png',
-            badge: './badge-96.png',
-            vibrate: [200],
-            tag: 'setarc-rest-10s',
-            renotify: true,
-            requireInteraction: false,
-            silent: silentFlag
-          });
-        }).catch(() => {});
-        swPre10Timer = null;
-      }, delay10);
-    }
-
-    swRestTimer = setTimeout(() => {
-      self.registration.getNotifications({ tag: 'setarc-rest-10s' })
-        .then(ns => ns.forEach(n => n.close()))
-        .catch(() => {});
-      self.registration.showNotification('FITCODEX · 휴식 완료!', {
-        body: data.body || '휴식이 끝났습니다. 다음 세트를 시작하세요!',
-        icon: './icon-192-v14.png',
-        badge: './badge-96.png',
-        vibrate: [250, 90, 250, 90, 380],
-        tag: 'setarc-rest-done',
-        renotify: true,
-        requireInteraction: true,
-        silent: silentFlag
-      }).catch(() => {});
-      swRestTimer = null;
-    }, delay);
-  } else if (data.type === 'CANCEL_REST') {
-    clearSwRestTimers();
-    self.registration.getNotifications({ tag: 'setarc-rest-10s' })
-      .then(ns => ns.forEach(n => n.close()))
-      .catch(() => {});
-  } else if (data.type === 'NOTIFY_NOW') {
-    const alertMode = data.alertMode || 'both';
-    if (alertMode === 'mute') return;
-    self.registration.showNotification(data.title || 'FITCODEX · 휴식 완료!', {
-      body: data.body || '다음 세트를 시작하세요!',
-      icon: './icon-192-v14.png',
-      badge: './badge-96.png',
-      vibrate: Array.isArray(data.vibrate) ? data.vibrate : [250, 90, 250, 90, 380],
-      tag: data.tag || 'setarc-rest-done',
-      renotify: true,
-      requireInteraction: data.requireInteraction !== false,
-      silent: alertMode !== 'both'
-    }).catch(() => {});
-  }
-});
-
-self.addEventListener('notificationclick', e => {
-  e.notification.close();
-  e.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(clientList => {
-      for (const client of clientList) {
-        if ('focus' in client) return client.focus();
-      }
-      if (self.clients.openWindow) return self.clients.openWindow('./');
+    fetch(new Request(e.request, { cache: 'no-store' })).catch(function () {
+      return caches.match('./index.html').then(function (r) { return r || new Response('offline', { status: 503 }); });
     })
   );
 });
