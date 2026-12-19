@@ -24969,8 +24969,9 @@ function widgetExerciseLine(names) {
   const list = (names || []).map(function (x) { return widgetShortTitle(x); })
     .filter(function (x) { return !!x; });
   if (!list.length) return '';
-  const head = list.slice(0, 2).join(' · ');
-  const rest = list.length - 2;
+  let head = list.slice(0, 2).join(' · ');
+  let rest = list.length - 2;
+  if (rest > 0 && head.length > 12) { head = list[0]; rest = list.length - 1; }
   return rest > 0 ? head + ' 외 ' + rest : head;
 }
 
