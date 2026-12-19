@@ -11,6 +11,11 @@
 - 기존 주소 `https://bluerak2.github.io/setarc-web/` 와 같은 도메인(`bluerak2.github.io`)이라 브라우저 `localStorage`(`setarc_app_v1` 등)와 IndexedDB(`setarc_backup_idb`)가 그대로 공유됩니다. 별도 백업 없이 기록·루틴·설정이 이어집니다.
 - 기존 주소에 남겨 둔 안내 페이지에서 백업 JSON을 내려받을 수도 있습니다.
 
+## FITCODEX 1.0 특징
+- 4탭: 오늘 / 운동 / 기록 / 프로필
+- 다크 차콜 기본 + 포인트 컬러 6종(에메랄드 기본·블루·오렌지·핑크·레드·옐로) · 라이트 모드
+- 운동 탭 초기 화면에서 바로 자유 운동(웨이트 자유 운동 / 유산소만 하기)
+
 ## 구성
 - `index.html` — FITCODEX 1.0 (단일 파일 PWA)
 - `manifest.json` — name/short_name 핏코덱스, version 1.0.0

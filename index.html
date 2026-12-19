@@ -4976,7 +4976,7 @@
        FITCODEX 1.0 — CHARCOAL & EMERALD (구 FITCODEX v5.67 전면 리뉴얼)
        기본: 다크 차콜 + 에메랄드 · 설정에서 블루 / 오렌지 · 라이트 모드 호환
        ===================================================================== */
-    body.accent-emerald, body.accent-cobalt, body.accent-orange {
+    body.accent-emerald, body.accent-cobalt, body.accent-orange, body.accent-pink, body.accent-red, body.accent-yellow {
       --bg: #0E0F12; --bg-2: #121418; --surface: #16181D; --surface-grad: none; --surface-2: #1D2026; --surface-3: #262A32;
       --cockpit-bg: linear-gradient(160deg, #1A1D23 0%, #101216 100%);
       --hud-bg: linear-gradient(160deg, #1A1D23 0%, #101216 100%);
@@ -5001,7 +5001,22 @@
       --teal: #E8892F; --teal-text: #FFC08A; --teal-soft: rgba(232,137,47,0.14); --teal-done: rgba(232,137,47,0.12); --teal-border: rgba(255,192,138,0.30); --on-comp: #2B1407;
       --cal-v1: rgba(255,90,31,0.18); --cal-v2: rgba(255,90,31,0.38); --cal-v3: rgba(255,90,31,0.68); --cal-v4: #FF5A1F; --cal-v3-ink: #1A0C05; --cal-v4-ink: #1A0C05;
     }
-    body.theme-light, body.theme-light.accent-emerald, body.theme-light.accent-cobalt, body.theme-light.accent-orange {
+    body.accent-pink {
+      --volt: #F472B6; --volt-hover: #F9A8D4; --volt-text: #F9A8D4; --volt-soft: rgba(244,114,182,0.15); --volt-border: rgba(249,168,212,0.36); --on-brand: #2B0A1D;
+      --teal: #DB6C9E; --teal-text: #F5B8D3; --teal-soft: rgba(219,108,158,0.14); --teal-done: rgba(219,108,158,0.12); --teal-border: rgba(245,184,211,0.30); --on-comp: #2B0A1D;
+      --cal-v1: rgba(244,114,182,0.18); --cal-v2: rgba(244,114,182,0.38); --cal-v3: rgba(244,114,182,0.68); --cal-v4: #F472B6; --cal-v3-ink: #2B0A1D; --cal-v4-ink: #2B0A1D;
+    }
+    body.accent-red {
+      --volt: #DC2626; --volt-hover: #EF4444; --volt-text: #FCA5A5; --volt-soft: rgba(220,38,38,0.16); --volt-border: rgba(252,165,165,0.36); --on-brand: #FFFFFF;
+      --teal: #D9534F; --teal-text: #FCA5A5; --teal-soft: rgba(217,83,79,0.14); --teal-done: rgba(217,83,79,0.12); --teal-border: rgba(252,165,165,0.30); --on-comp: #FFFFFF;
+      --cal-v1: rgba(220,38,38,0.18); --cal-v2: rgba(220,38,38,0.38); --cal-v3: rgba(220,38,38,0.68); --cal-v4: #DC2626; --cal-v3-ink: #FFFFFF; --cal-v4-ink: #FFFFFF;
+    }
+    body.accent-yellow {
+      --volt: #FACC15; --volt-hover: #FDE047; --volt-text: #FDE68A; --volt-soft: rgba(250,204,21,0.16); --volt-border: rgba(253,230,138,0.36); --on-brand: #111317;
+      --teal: #EAB308; --teal-text: #FDE68A; --teal-soft: rgba(234,179,8,0.14); --teal-done: rgba(234,179,8,0.12); --teal-border: rgba(253,230,138,0.30); --on-comp: #111317;
+      --cal-v1: rgba(250,204,21,0.18); --cal-v2: rgba(250,204,21,0.38); --cal-v3: rgba(250,204,21,0.68); --cal-v4: #FACC15; --cal-v3-ink: #111317; --cal-v4-ink: #111317;
+    }
+    body.theme-light, body.theme-light.accent-emerald, body.theme-light.accent-cobalt, body.theme-light.accent-orange, body.theme-light.accent-pink, body.theme-light.accent-red, body.theme-light.accent-yellow {
       --bg: #F7F3EF; --bg-2: #FFFFFF; --surface: #FFFFFF; --surface-grad: none; --surface-2: #F1ECE7; --surface-3: #E6DFD7;
       --cockpit-bg: #FFFFFF; --hud-bg: #FFFFFF; --dock-bg: rgba(255,255,255,0.94);
       --ink: #1A1C20; --ink-2: #4A4E55; --ink-3: #5B6068;
@@ -5023,6 +5038,21 @@
       --volt: #C2410C; --volt-hover: #9A3412; --volt-text: #C2410C; --volt-soft: rgba(194,65,12,0.10); --volt-border: rgba(194,65,12,0.30); --on-brand: #FFFFFF;
       --teal: #9A3412; --teal-text: #9A3412; --teal-soft: rgba(154,52,18,0.10); --teal-done: rgba(154,52,18,0.09); --teal-border: rgba(154,52,18,0.28); --on-comp: #FFFFFF;
       --cal-v1: rgba(194,65,12,0.14); --cal-v2: rgba(194,65,12,0.34); --cal-v3: rgba(194,65,12,0.66); --cal-v4: #C2410C; --cal-v3-ink: #FFFFFF; --cal-v4-ink: #FFFFFF;
+    }
+    body.theme-light.accent-pink {
+      --volt: #BE185D; --volt-hover: #9D174D; --volt-text: #BE185D; --volt-soft: rgba(190,24,93,0.10); --volt-border: rgba(190,24,93,0.30); --on-brand: #FFFFFF;
+      --teal: #9D174D; --teal-text: #9D174D; --teal-soft: rgba(157,23,77,0.10); --teal-done: rgba(157,23,77,0.09); --teal-border: rgba(157,23,77,0.28); --on-comp: #FFFFFF;
+      --cal-v1: rgba(190,24,93,0.14); --cal-v2: rgba(190,24,93,0.34); --cal-v3: rgba(190,24,93,0.66); --cal-v4: #BE185D; --cal-v3-ink: #FFFFFF; --cal-v4-ink: #FFFFFF;
+    }
+    body.theme-light.accent-red {
+      --volt: #B91C1C; --volt-hover: #991B1B; --volt-text: #B91C1C; --volt-soft: rgba(185,28,28,0.10); --volt-border: rgba(185,28,28,0.30); --on-brand: #FFFFFF;
+      --teal: #991B1B; --teal-text: #991B1B; --teal-soft: rgba(153,27,27,0.10); --teal-done: rgba(153,27,27,0.09); --teal-border: rgba(153,27,27,0.28); --on-comp: #FFFFFF;
+      --cal-v1: rgba(185,28,28,0.14); --cal-v2: rgba(185,28,28,0.34); --cal-v3: rgba(185,28,28,0.66); --cal-v4: #B91C1C; --cal-v3-ink: #FFFFFF; --cal-v4-ink: #FFFFFF;
+    }
+    body.theme-light.accent-yellow {
+      --volt: #CA8A04; --volt-hover: #A16207; --volt-text: #854D0E; --volt-soft: rgba(202,138,4,0.12); --volt-border: rgba(161,98,7,0.32); --on-brand: #111317;
+      --teal: #A16207; --teal-text: #854D0E; --teal-soft: rgba(161,98,7,0.10); --teal-done: rgba(161,98,7,0.09); --teal-border: rgba(161,98,7,0.28); --on-comp: #111317;
+      --cal-v1: rgba(202,138,4,0.16); --cal-v2: rgba(202,138,4,0.36); --cal-v3: rgba(202,138,4,0.66); --cal-v4: #CA8A04; --cal-v3-ink: #111317; --cal-v4-ink: #111317;
     }
     /* 샤프·각진 스타일 — 카드 8px 이하 · 칩/버튼 4~6px · 얇은 1px 테두리 */
     .card, .ex-card, .home-metric-card, .coach-panel, .cockpit, .nextweek-card, .live-hud, .home-done-card { border-radius: 8px !important; }
@@ -5095,6 +5125,13 @@
     .posture-fix-card .lbl { font-size: 11.6px; font-weight: 700; color: var(--ink-3); margin-bottom: 3px; }
     .posture-fix-card .txt { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.45; }
 
+    /* FITCODEX 1.0 — 운동 탭 초기/빈 상태 자유 운동 버튼 */
+    .train-free-cta { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; margin: 0 0 12px; padding: 0 13px;
+      background: var(--surface); border: 1px solid var(--volt-border); border-radius: 6px; text-align: left; color: var(--ink); }
+    .train-free-cta svg { stroke: var(--volt-text); fill: var(--volt-text); }
+    .train-free-main { font-size: 14.6px; font-weight: 700; color: var(--volt-text); flex-shrink: 0; }
+    .train-free-sub { flex: 1; min-width: 0; font-size: 12.2px; font-weight: 600; color: var(--ink-3); }
+    .train-free-chev { flex-shrink: 0; color: var(--ink-3); font-size: 16px; }
 </style>
 </head>
 <body class="accent-emerald">
@@ -5286,6 +5323,12 @@
           <svg class="ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         </button>
       </div>
+      <button type="button" class="train-free-cta" id="train-idle-free-btn" onclick="startFreeWorkoutFromBar()" aria-label="자유 운동 시작 (웨이트 자유 운동 또는 유산소만 하기)">
+        <svg class="ico-sm" viewBox="0 0 24 24" style="flex-shrink:0;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <span class="train-free-main">자유 운동</span>
+        <span class="train-free-sub">종목 골라 바로 시작</span>
+        <span class="train-free-chev" aria-hidden="true">›</span>
+      </button>
       <div id="train-routine-list"></div>
     </div>
 
@@ -5630,7 +5673,7 @@
   <main id="page-setup" class="page">
     <div class="top-bar">
       <div>
-        <h1 class="h1">나</h1>
+        <h1 class="h1">프로필</h1>
       </div>
       <span class="badge b-muted num" id="setup-ver-pill">v5.1</span>
     </div>
@@ -5740,12 +5783,15 @@
       <div class="h2" style="margin-bottom:12px;">화면 · 테마 · 언어</div>
 
       <div class="cap" style="margin-bottom:7px;color:var(--ink);font-weight:600;">포인트 컬러</div>
-      <div class="accent-grid" id="set-accent-seg" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+      <div class="accent-grid" id="set-accent-seg" style="grid-template-columns:repeat(2,minmax(0,1fr));">
         <button type="button" class="accent-swatch-btn" data-accent="emerald" onclick="setAccentTheme('emerald')"><span class="swatch-circle" style="background:#10b981;"></span><span>에메랄드</span><span class="acc-chk">✓</span></button>
         <button type="button" class="accent-swatch-btn" data-accent="cobalt" onclick="setAccentTheme('cobalt')"><span class="swatch-circle" style="background:#3b82f6;"></span><span>블루</span><span class="acc-chk">✓</span></button>
         <button type="button" class="accent-swatch-btn" data-accent="orange" onclick="setAccentTheme('orange')"><span class="swatch-circle" style="background:#ff5a1f;"></span><span>오렌지</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="pink" onclick="setAccentTheme('pink')"><span class="swatch-circle" style="background:#f472b6;"></span><span>핑크</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="red" onclick="setAccentTheme('red')"><span class="swatch-circle" style="background:#ef4444;"></span><span>레드</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="yellow" onclick="setAccentTheme('yellow')"><span class="swatch-circle" style="background:#facc15;"></span><span>옐로</span><span class="acc-chk">✓</span></button>
       </div>
-      <div class="cap" style="margin:-4px 0 10px;color:var(--ink-3);">에메랄드가 기본이에요</div>
+      <div class="cap" style="margin:-4px 0 10px;color:var(--ink-3);">에메랄드가 기본이에요 · 6가지 포인트 컬러</div>
 
       <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">화면 모드</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px;" id="set-theme-seg">
@@ -5938,7 +5984,7 @@
       </button>
       <button class="dock-btn" data-tab="setup" onclick="switchTab('setup')">
         <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span>나</span>
+        <span>프로필</span>
       </button>
     </nav>
   </div>
@@ -20697,6 +20743,9 @@ const ACCENT_THEMES = {
   lavender: { label: '라벤더', darkBg: '#131118', lightBg: '#f4f1fa' },
   pink:     { label: '핑크', darkBg: '#171114', lightBg: '#faf2f5' },
   orange:   { label: '오렌지', darkBg: '#0E0F12', lightBg: '#F7F3EF' },
+  pink:     { label: '핑크', darkBg: '#0E0F12', lightBg: '#F7F3EF' },
+  red:      { label: '레드', darkBg: '#0E0F12', lightBg: '#F7F3EF' },
+  yellow:   { label: '옐로', darkBg: '#0E0F12', lightBg: '#F7F3EF' },
   mono:     { label: '모노크롬', darkBg: '#0f1115', lightBg: '#f2f4f7' },
   lime:     { label: '라임', darkBg: '#101410', lightBg: '#f3f7ee' }
 };
@@ -20711,7 +20760,7 @@ function applyTheme(mode, accent) {
   const isLight = mode !== 'dark';
   const acc = normalizeAccent(accent || (state && state.prefs && state.prefs.accent) || 'emerald');
   document.body.classList.toggle('theme-light', isLight);
-  ['emerald', 'cyan', 'lavender', 'pink', 'orange', 'mono', 'lime', 'cobalt'].forEach(k => {
+  ['emerald', 'cyan', 'lavender', 'pink', 'orange', 'mono', 'lime', 'cobalt', 'red', 'yellow'].forEach(k => {
     document.body.classList.toggle('accent-' + k, acc === k);
   });
   const meta = document.getElementById('meta-theme-color');
@@ -24826,6 +24875,8 @@ function getNativeWidgetPlugin() {
 
 /* 위젯 색은 현재 테마 변수를 그대로 따라간다(7색 강조색 · 다크/라이트) */
 function widgetThemeColors() {
+  /* FITCODEX 1.0 — 다크 차콜+에메랄드 기본, 앱에서 고른 6종 테마(에메랄드/블루/오렌지/핑크/레드/옐로)를
+     위젯에 그대로 넘긴다. 색은 본문 CSS 토큰(--volt·--on-brand 등)에서 읽어 앱과 항상 같다. */
   const dark = !(state && state.prefs && state.prefs.theme === 'light');
   const read = function (name, fallback) {
     try {
@@ -24833,10 +24884,21 @@ function widgetThemeColors() {
       return (v && v.trim()) ? v.trim() : fallback;
     } catch (e) { return fallback; }
   };
+  let themeKey = 'emerald';
+  try { const m = String(document.body.className || '').match(/accent-([a-z]+)/); if (m) themeKey = m[1]; } catch (e) {}
   return {
-    ink: read('--ink', dark ? '#edf0f6' : '#121722'),
-    inkDim: read('--ink-2', dark ? '#9ba4b5' : '#4b5565'),
-    accent: read('--volt-text', dark ? '#7daeff' : '#2563eb')
+    theme: themeKey,
+    dark: dark,
+    bg: dark ? '#0E0F12' : '#F7F3EF',
+    surface: read('--surface', dark ? '#16181D' : '#FFFFFF'),
+    surface2: read('--surface-2', dark ? '#1D2026' : '#F1ECE7'),
+    border: dark ? '#2A2E37' : '#DCD5CD',
+    ink: read('--ink', dark ? '#F2F3F5' : '#1A1C20'),
+    inkDim: read('--ink-2', dark ? '#A6ABB4' : '#4A4E55'),
+    dime: read('--ink-3', dark ? '#8B919B' : '#5B6068'),
+    accent: read('--volt', dark ? '#10B981' : '#047857'),
+    accentText: read('--volt-text', dark ? '#6EE7B7' : '#047857'),
+    onAccent: read('--on-brand', dark ? '#04231A' : '#FFFFFF')
   };
 }
 
@@ -24903,22 +24965,41 @@ function widgetRoutineAwareTitle(rawTitle, routineId) {
 /* v5.48 — 오늘 할 종목을 위젯 한 줄로: 앞 3개 + 남으면 '외 N'
    예) '바벨 벤치 프레스 · 펙 플라이 · 랫 풀다운 외 3' */
 function widgetExerciseLine(names) {
+  /* FITCODEX 1.0 — 위젯 종목 줄은 1줄 고정이라 앞 2개 + '외 N'으로 짧게. */
   const list = (names || []).map(function (x) { return widgetShortTitle(x); })
     .filter(function (x) { return !!x; });
   if (!list.length) return '';
-  const head = list.slice(0, 3).join(' · ');
-  const rest = list.length - 3;
+  const head = list.slice(0, 2).join(' · ');
+  const rest = list.length - 2;
   return rest > 0 ? head + ' 외 ' + rest : head;
+}
+
+function widgetNutritionPct() {
+  try {
+    const t = (typeof calcBodyTargets === 'function') ? calcBodyTargets() : null;
+    const log = (typeof getTodayNutrition === 'function') ? getTodayNutrition() : {};
+    const water = Number(log && log.waterMl) || 0;
+    const prot = ((log && log.proteinItems) || []).reduce(function (s2, x) { return s2 + (Number(x && x.grams) || 0); }, 0);
+    const wGoal = (t && Number(t.waterGoal)) || 2000;
+    const pGoal = (t && Number(t.protGoal)) || 120;
+    const pct = function (v, g) { return Math.max(0, Math.min(100, Math.round(v / g * 100))); };
+    return { waterPct: pct(water, wGoal), protPct: pct(prot, pGoal) };
+  } catch (e) { return { waterPct: 0, protPct: 0 }; }
 }
 
 function buildWidgetSummary() {
   const cap = widgetWeekCapsule();
+  const npct = widgetNutritionPct();
+  const _wkGoal = Math.max(1, (state.routines || []).length);
   const payload = {
-    v: 552,
+    v: 567,
     date: todayISO(),
     stamp: Date.now(),
     dark: !(state && state.prefs && state.prefs.theme === 'light'),
     colors: widgetThemeColors(),
+    waterPct: npct.waterPct,
+    protPct: npct.protPct,
+    weekPct: Math.max(0, Math.min(100, Math.round((cap.weekCount || 0) / _wkGoal * 100))),
     state: 'pending',
     head: '오늘 추천',
     day: '',
